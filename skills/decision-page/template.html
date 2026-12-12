@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+  /* Цвета, шрифт и скругления страницы. Меняйте здесь. */
+  :root {
+    --bg: #f6f6f3;
+    --card: #ffffff;
+    --text: #1d1d1b;
+    --muted: #54544e;
+    --line: #d4d4cc;
+    --control: #8a8a82;
+    --accent: #1f5bb8;
+    --on-accent: #ffffff;
+    --accent-soft: #eaf1fb;
+    --pick: #1b6436;
+    --pick-soft: #e6f3ea;
+    --warn: #8a3b00;
+    --radius-card: 12px;
+    --radius-inner: 8px;
+    --radius-small: 4px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614;
+      --card: #20201d;
+      --text: #ecece7;
+      --muted: #b6b6ae;
+      --line: #46463f;
+      --control: #77776f;
+      --accent: #86b2ff;
+      --on-accent: #0c1a33;
+      --accent-soft: #1d2a3f;
+      --pick: #92d8ab;
+      --pick-soft: #1a2e21;
+      --warn: #ffb27a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 16px;
+    scroll-padding-bottom: 96px;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .page {
+    overflow-wrap: anywhere;
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 48px 24px 128px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0 0 12px;
+  }
+  .intro { margin: 0 0 8px; }
+  .how {
+    margin: 0 0 32px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 24px;
+    margin: 0 0 24px;
+  }
+  .num {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .card h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 16px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    margin: 0 0 24px;
+  }
+  .fact-label {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .fact { min-width: 0; }
+  .fact p { margin: 4px 0 0; }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  legend {
+    font-weight: 600;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 16px;
+    margin: 0 0 8px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+  }
+  .opt:hover { border-color: var(--accent); }
+  .opt input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    flex: none;
+    accent-color: var(--accent);
+  }
+  .opt.chosen {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .opt-text { flex: 1; min-width: 0; }
+  .tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 8px;
+    border-radius: var(--radius-small);
+    background: var(--pick-soft);
+    color: var(--pick);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .reason {
+    margin: 16px 0 24px;
+    padding: 12px 16px;
+    border-radius: var(--radius-inner);
+    background: var(--pick-soft);
+  }
+  .reason-label { color: var(--pick); font-weight: 600; }
+  .note-label {
+    display: block;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 8px 12px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius-inner);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    resize: vertical;
+  }
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .output { margin: 32px 0 0; }
+  .output textarea { min-height: 224px; }
+  .status {
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+  .status.warn { color: var(--warn); }
+  .bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+  }
+  .bar-inner {
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress {
+    flex: 1;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  input { font: inherit; }
+  button {
+    font: inherit;
+    min-height: 48px;
+    padding: 8px 16px;
+    border-radius: var(--radius-inner);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--control);
+  }
+  .page-actions { margin: 32px 0 0; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 1px solid var(--accent);
+    font-weight: 600;
+  }
+  /* Видимый фокус для работы с клавиатуры. */
+  button:focus-visible,
+  textarea:focus-visible,
+  .opt input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  }
+  .opt:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .error { border-color: var(--warn); }
+  .error p { margin: 0; }
+  [hidden] { display: none !important; }
+  /* Узкий экран: одна колонка. */
+  @media (max-width: 699px) {
+    html { scroll-padding-bottom: 128px; }
+    .page { padding: 24px 16px 128px; }
+    h1 { font-size: 24px; }
+    .card { padding: 16px; }
+    .facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .bar-inner { padding: 8px 16px; flex-wrap: wrap; gap: 8px; }
+    .progress { flex: 1 1 auto; }
+    #copy-btn { margin-left: auto; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="page-title">{{TITLE}}</h1>
+  <p class="intro">{{INTRO}}</p>
+  <p class="how">Выберите один вариант в каждом решении. Заметка не обязательна. Потом нажмите «Скопировать ответы» внизу и вставьте текст в чат с Claude.</p>
+
+  <div id="decisions"></div>
+
+  <section class="output" id="output" hidden>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <label class="note-label" for="answer-text">Ваши ответы текстом</label>
+    <textarea id="answer-text" readonly></textarea>
+  </section>
+
+  <div class="page-actions" id="page-actions">
+    <button type="button" class="btn-secondary" id="clear-btn">Очистить ответы</button>
+  </div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="bar-inner">
+    <span class="progress" id="progress" aria-live="polite"></span>
+    <button type="button" class="btn-primary" id="copy-btn">Скопировать ответы</button>
+  </div>
+</div>
+
+<script type="application/json" id="decisions-data">{{DECISIONS_JSON}}</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var OTHER = "__other__";
+  var listEl = document.getElementById("decisions");
+  var progressEl = document.getElementById("progress");
+  var outputEl = document.getElementById("output");
+  var statusEl = document.getElementById("status");
+  var boxEl = document.getElementById("answer-text");
+  var barEl = document.getElementById("bar");
+  var storeKey = "decision-page:" + location.pathname;
+  var decisions = [];
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) { node.className = cls; }
+    if (text !== undefined && text !== null) { node.textContent = String(text); }
+    return node;
+  }
+
+  function showError() {
+    var card = el("div", "card error");
+    card.appendChild(el("p", "", "Страница не заполнена или в данных ошибка. Попросите Claude собрать её заново навыком decision-page."));
+    listEl.appendChild(card);
+    barEl.hidden = true;
+    document.getElementById("page-actions").hidden = true;
+  }
+
+  function loadData() {
+    try {
+      var raw = document.getElementById("decisions-data").textContent;
+      var data = JSON.parse(raw);
+      if (!Array.isArray(data) || data.length === 0) { return null; }
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function readSaved() {
+    try {
+      var raw = window.localStorage.getItem(storeKey);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function save() {
+    try {
+      var state = {};
+      decisions.forEach(function (d, i) {
+        state[i] = { choice: getChoice(i), note: getNote(i) };
+      });
+      window.localStorage.setItem(storeKey, JSON.stringify(state));
+    } catch (e) {
+      /* Браузер не даёт сохранять: страница всё равно работает. */
+    }
+  }
+
+  function getChoice(i) {
+    var checked = document.querySelector('input[name="d' + i + '"]:checked');
+    return checked ? checked.value : "";
+  }
+
+  function getNote(i) {
+    var note = document.getElementById("note-" + i);
+    return note ? note.value.trim() : "";
+  }
+
+  function markChosen(i) {
+    var opts = document.querySelectorAll('[data-group="d' + i + '"]');
+    Array.prototype.forEach.call(opts, function (label) {
+      var input = label.querySelector("input");
+      label.classList.toggle("chosen", input.checked);
+    });
+  }
+
+  function updateProgress() {
+    var done = 0;
+    decisions.forEach(function (d, i) { if (getChoice(i)) { done += 1; } });
+    progressEl.textContent = "Отвечено: " + done + " из " + decisions.length;
+  }
+
+  function render() {
+    var saved = readSaved();
+    var total = decisions.length;
+    decisions.forEach(function (d, i) {
+      var card = el("section", "card");
+      card.appendChild(el("p", "num", "Решение " + (i + 1) + " из " + total));
+      var h2 = el("h2", "", d.question || "Вопрос не указан");
+      h2.id = "q-" + i;
+      card.appendChild(h2);
+
+      var facts = el("div", "facts");
+      var f1 = el("div", "fact");
+      f1.appendChild(el("span", "fact-label", "Проблема"));
+      f1.appendChild(el("p", "", d.problem || "не знаю, нужно уточнить"));
+      var f2 = el("div", "fact");
+      f2.appendChild(el("span", "fact-label", "Если ничего не решать"));
+      f2.appendChild(el("p", "", d.cost || "не знаю, нужно уточнить"));
+      facts.appendChild(f1);
+      facts.appendChild(f2);
+      card.appendChild(facts);
+
+      var fs = el("fieldset");
+      fs.appendChild(el("legend", "", "Ваш выбор"));
+      var options = Array.isArray(d.options) ? d.options.slice() : [];
+      var values = options.map(String);
+      values.push(OTHER);
+      var prev = saved[i] || {};
+
+      values.forEach(function (value, j) {
+        var label = el("label", "opt");
+        label.setAttribute("data-group", "d" + i);
+        var input = document.createElement("input");
+        input.type = "radio";
+        input.name = "d" + i;
+        input.value = value;
+        input.id = "d" + i + "-o" + j;
+        if (prev.choice === value) { input.checked = true; }
+        input.addEventListener("change", function () {
+          markChosen(i);
+          updateProgress();
+          save();
+        });
+        var text = el("span", "opt-text", value === OTHER ? "Другое, напишу в заметке" : value);
+        if (value !== OTHER && d.pick && value === String(d.pick)) {
+          text.appendChild(el("span", "tag", "Совет Claude"));
+        }
+        label.appendChild(input);
+        label.appendChild(text);
+        fs.appendChild(label);
+      });
+      card.appendChild(fs);
+
+      if (d.pick) {
+        var reason = el("p", "reason");
+        reason.appendChild(el("span", "reason-label", "Почему Claude советует «" + d.pick + "». "));
+        reason.appendChild(document.createTextNode(d.reason || "Причина не указана."));
+        card.appendChild(reason);
+      }
+
+      var noteLabel = el("label", "note-label", "Заметка, если хотите");
+      noteLabel.setAttribute("for", "note-" + i);
+      var note = document.createElement("textarea");
+      note.id = "note-" + i;
+      note.placeholder = "Например: да, но не раньше следующего месяца";
+      note.value = prev.note || "";
+      note.addEventListener("input", save);
+      card.appendChild(noteLabel);
+      card.appendChild(note);
+
+      listEl.appendChild(card);
+      markChosen(i);
+    });
+    updateProgress();
+  }
+
+  function today() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    return d.getFullYear() + "-" + (m.length < 2 ? "0" + m : m) + "-" + (day.length < 2 ? "0" + day : day);
+  }
+
+  function fileName() {
+    try {
+      var part = location.pathname.split("/").pop();
+      return decodeURIComponent(part || "");
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function buildText() {
+    var title = document.getElementById("page-title").textContent.trim();
+    var lines = ["Ответы со страницы решений", "Страница: " + title];
+    var name = fileName();
+    if (name) { lines.push("Файл: " + name); }
+    lines.push("Дата: " + today());
+    var empty = 0;
+    decisions.forEach(function (d, i) {
+      var choice = getChoice(i);
+      var note = getNote(i);
+      var shown;
+      if (!choice) {
+        shown = "не выбрано";
+        empty += 1;
+      } else if (choice === OTHER) {
+        shown = "другое";
+      } else {
+        shown = choice;
+        if (d.pick && choice === String(d.pick)) { shown += " (совпадает с советом Claude)"; }
+      }
+      lines.push("");
+      lines.push("Решение " + (i + 1) + ". " + (d.question || ""));
+      lines.push("Выбор: " + shown);
+      lines.push("Заметка: " + (note ? note.replace(/\s*\n\s*/g, " ") : "нет"));
+    });
+    if (empty > 0) {
+      lines.push("");
+      lines.push("Без ответа: " + empty + " из " + decisions.length + ".");
+    }
+    return lines.join("\n");
+  }
+
+  function finish(ok, empty) {
+    var msg;
+    if (ok && empty > 0) {
+      msg = "Скопировано, но без ответа: " + empty + ". Можно вернуться и выбрать. Или вставьте текст в чат с Claude как есть (Ctrl+V, на Mac Cmd+V).";
+    } else if (ok) {
+      msg = "Ответы скопированы. Вставьте их в чат с Claude (Ctrl+V, на Mac Cmd+V). Тот же текст есть в поле ниже.";
+    } else {
+      msg = (empty > 0 ? "Без ответа: " + empty + ". " : "") + "Браузер не дал скопировать сам. Текст в поле ниже уже выделен: нажмите Ctrl+C (на Mac Cmd+C) и вставьте его в чат с Claude.";
+      boxEl.focus();
+      boxEl.select();
+    }
+    statusEl.textContent = msg;
+    statusEl.classList.toggle("warn", !ok || empty > 0);
+  }
+
+  function copyAnswers() {
+    var text = buildText();
+    var empty = 0;
+    decisions.forEach(function (d, i) { if (!getChoice(i)) { empty += 1; } });
+    boxEl.value = text;
+    outputEl.hidden = false;
+
+    function fallback() {
+      var ok = false;
+      boxEl.focus();
+      boxEl.select();
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      finish(ok, empty);
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () { finish(true, empty); }, fallback);
+    } else {
+      fallback();
+    }
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    outputEl.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  }
+
+  function clearAll() {
+    if (!window.confirm("Снять все выборы и стереть заметки на этой странице?")) { return; }
+    decisions.forEach(function (d, i) {
+      var inputs = document.querySelectorAll('input[name="d' + i + '"]');
+      Array.prototype.forEach.call(inputs, function (input) { input.checked = false; });
+      var note = document.getElementById("note-" + i);
+      if (note) { note.value = ""; }
+      markChosen(i);
+    });
+    try { window.localStorage.removeItem(storeKey); } catch (e) { /* ничего */ }
+    outputEl.hidden = true;
+    boxEl.value = "";
+    updateProgress();
+  }
+
+  boxEl.addEventListener("focus", function () { boxEl.select(); });
+
+  /* Фокус с клавиатуры не должен прятаться под нижней панелью. */
+  document.addEventListener("focusin", function (e) {
+    var t = e.target;
+    if (barEl.hidden || !t || !t.getBoundingClientRect || barEl.contains(t)) { return; }
+    var r = t.getBoundingClientRect();
+    var barTop = barEl.getBoundingClientRect().top;
+    var room = 16;
+    if (r.bottom > barTop - room) { window.scrollBy(0, r.bottom - barTop + room); }
+  });
+  document.getElementById("copy-btn").addEventListener("click", copyAnswers);
+  document.getElementById("clear-btn").addEventListener("click", clearAll);
+
+  var data = loadData();
+  if (!data) {
+    showError();
+    return;
+  }
+  decisions = data;
+  render();
+})();
+</script>
+</body>
+</html>
