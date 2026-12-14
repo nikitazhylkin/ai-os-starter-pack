@@ -1,7 +1,7 @@
-# Права
+# Rights
 
-© 2026, авторы пакета. Все права защищены.
+© 2026, the authors of the pack. All rights reserved.
 
-Вы можете использовать этот пакет в своей работе и менять навыки под себя.
+You may use this pack in your work and change the skills for yourself.
 
-Копировать, публиковать или продавать пакет или его части можно только с письменного согласия авторов пакета.
+You may copy, publish or sell the pack or parts of it only with the written consent of the authors of the pack.
