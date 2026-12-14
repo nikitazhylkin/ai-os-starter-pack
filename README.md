@@ -2,7 +2,7 @@
 
 # AI OS Starter Pack
 
-15 Claude Code skills and a step-by-step guide. With them you build your own AI OS: a folder with your knowledge and skills, where Claude works like a junior employee. It prepares, you decide. No skill sends anything by itself. The skills and GUIDE.md are written in Russian today, and Claude talks to you in Russian when you run them.
+15 Claude Code skills, one prompt that sets everything up, and a step-by-step guide. With them you build your own AI OS: a folder with your knowledge and skills, where Claude works like a junior employee. It prepares, you decide. No skill sends anything by itself. The skills, PROMPT.md, SETUP.md and GUIDE.md are written in Russian today, and Claude talks to you in Russian when you run them.
 
 ## Skills
 
@@ -24,7 +24,13 @@
 | `offer-writer` | Reads your past commercial offers and writes new ones in the same form | A client asks for an offer |
 | `human-copy-and-design` | Removes the machine tone and checks slides against your style | Before you publish |
 
-## Install
+## Install: the easy way
+
+1. Create an empty working folder, name it with Latin letters, and open it in Claude Code.
+2. Choose the Opus model and High effort.
+3. Paste the whole text of `PROMPT.md` into the chat. Claude downloads the pack, becomes the manager of the setup and runs all 7 stages. You answer questions. If the chat closes, paste the same text again: Claude continues where it stopped.
+
+## Install: step by step
 
 1. On the pack page, click the green "Code" button, then "Download ZIP". The file usually goes to your Downloads folder. Unpack the archive: on a Mac, double-click it. On Windows, right-click it and choose "Extract All". If the pack came to you as an archive another way, unpack it the same way.
 2. Create an empty working folder and name it with Latin letters. Open it in Claude Code.
@@ -36,6 +42,6 @@ A skill is a plain text file. Change it for yourself by hand, or ask Claude to d
 
 ## Where to start
 
-Open `GUIDE.md`. All the steps are there.
+The easiest start: paste the text of `PROMPT.md` into a new chat. If you want to do the steps yourself, open `GUIDE.md`.
 
 Rights: see `LICENSE.md`.
