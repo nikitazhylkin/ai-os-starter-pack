@@ -2,7 +2,7 @@
 
 # AI OS Starter Pack
 
-14 Claude Code skills and a step-by-step guide. With them you build your own AI OS: a folder with your knowledge and skills, where Claude works like a junior employee. It prepares, you decide. No skill sends anything by itself. The skills and GUIDE.md are written in Russian today, and Claude talks to you in Russian when you run them.
+15 Claude Code skills and a step-by-step guide. With them you build your own AI OS: a folder with your knowledge and skills, where Claude works like a junior employee. It prepares, you decide. No skill sends anything by itself. The skills and GUIDE.md are written in Russian today, and Claude talks to you in Russian when you run them.
 
 ## Skills
 
@@ -15,6 +15,7 @@
 | `index` | Updates the map of all files | Once a week |
 | `weekly-review` | Finds where Claude made mistakes and suggests fixes | Once a week |
 | `decision-page` | Makes a page with options where you choose | When you need to decide |
+| `manager` | Splits a big job into parts, gives them to helpers (subagents) and checks every result | A job has several parts that do not depend on each other |
 | `audience-research` | Pulls pains, questions and exact words of people out of conversations | You have chats or client comments |
 | `content-ideas` | Makes a content plan for the month in your voice | Once a month |
 | `lead-research` | From a link, a description or a list of up to 10 links, makes cards of potential clients | You found someone you can write to |
