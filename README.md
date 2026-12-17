@@ -32,6 +32,8 @@
 4. Paste the whole text of `PROMPT.md` into the chat and send it. Claude downloads the pack, becomes the manager of the setup and runs all 7 stages.
 5. Answer the questions. If the chat closes, open a new chat in the same folder and paste the same text again. Claude continues where it stopped.
 
+If you already work in Claude Code and have your own folder with `CLAUDE.md` and skills, you do not need a new folder. Ask Claude in your folder to analyse your setup and compare it with the pack. It follows `SETUP-ANALYSIS.md`: it shows what you already have, gives recommendations and changes nothing without your yes.
+
 `GUIDE.md` is a reference file. The setup reads it by itself, so you do not need to open it.
 
 ## Each skill is a template
