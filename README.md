@@ -24,6 +24,10 @@
 | `offer-writer` | Reads your past commercial offers and writes new ones in the same form | A client asks for an offer |
 | `human-copy-and-design` | Removes the machine tone and checks slides against your style | Before you publish |
 
+## Optional add-on: find and match
+
+Three more skills collect candidates into one table, find people who write about your topic in chats, comments and reviews, and match two lists into pairs. They are not part of the 15. See [addons/find-and-match/](addons/find-and-match/).
+
 ## Install
 
 1. Download the Claude desktop app at https://claude.com/download, install it and sign in. The Code tab needs a paid plan, Pro or higher.
